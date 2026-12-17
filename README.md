@@ -19,5 +19,7 @@ El propósito de este repositorio es alojar el código del manual de usuario, de
 
 Cada manual vive en su carpeta (`index.html` + `pages/p01.webp`…`p16.webp`) y comparte `js/page-flip.js`.
 
+Cada manual incluye un visor de zoom (`js/zoom.js`): botón **Zoom**, rueda, pinza, doble clic y arrastre para acercar la página.
+
 
 

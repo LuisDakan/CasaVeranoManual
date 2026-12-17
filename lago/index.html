@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa del Lago · Manual de usuario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -321,6 +321,7 @@
 </div>
 
 <script src="../js/page-flip.js"></script>
+<script src="../js/zoom.js"></script>
 <script>
 (function(){
   var pages = document.querySelectorAll('#book .page');
@@ -415,6 +416,13 @@
     if (ts[i]) ts[i].classList.add('cur');
   }
   update(0);
+
+  // expuesto para el visor de zoom (js/zoom.js)
+  window.__manual = {
+    getIndex: function(){ return flip ? flip.getCurrentPageIndex() : 0; },
+    goTo: function(p){ goTo(p); },
+    total: total
+  };
 
   function goTo(p){
     closeDrawer();
