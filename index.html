@@ -3,466 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Casa del Lago · Manual de usuario</title>
+<title>Casa Verano · Manuales de usuario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#101510;
-    --bg2:#161d15;
-    --olive:#2c3a29;
-    --olive-deep:#1d271b;
     --cream:#f6f1e4;
     --cream-dim:#e8e1cf;
     --gold:#c8a96d;
-    --ink:#1d241c;
     --muted:#8c9a88;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
+  html,body{min-height:100%}
   body{
     font-family:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:var(--bg);
-    color:var(--cream);
-    overflow:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  /* ---------- FONDO ---------- */
-  .stage{
-    position:fixed;inset:0;
     background:
       radial-gradient(1200px 800px at 50% -20%, #2a3527 0%, transparent 60%),
       radial-gradient(900px 700px at 100% 120%, #24301f 0%, transparent 55%),
       linear-gradient(180deg,#131a12 0%, #0d120c 100%);
-    display:flex;flex-direction:column;
+    background-attachment:fixed;
+    color:var(--cream);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    -webkit-font-smoothing:antialiased;
   }
-  .stage::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;
     background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
     background-size:24px 24px;
     mask-image:radial-gradient(circle at 50% 40%, black, transparent 75%);
   }
-
-  /* ---------- TOPBAR ---------- */
-  .topbar{
-    position:relative;z-index:20;
-    display:flex;align-items:center;justify-content:space-between;
-    gap:1rem;padding:1rem clamp(.9rem,3vw,2rem);
+  header{
+    position:relative;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1rem clamp(.9rem,3vw,2rem);
     border-bottom:1px solid rgba(246,241,228,.08);
-    background:linear-gradient(180deg,rgba(15,20,14,.85),rgba(15,20,14,0));
   }
   .brand{display:flex;align-items:center;gap:.8rem;min-width:0}
   .brand .mono{
     width:40px;height:40px;flex:none;border-radius:50%;
     border:1px solid rgba(200,169,109,.5);
     display:grid;place-items:center;
-    font-family:'Fraunces',serif;font-size:1rem;color:var(--gold);
-    background:rgba(200,169,109,.08);
+    font-family:'Fraunces',serif;font-size:.95rem;letter-spacing:.04em;color:var(--gold);
   }
-  .brand .txt{min-width:0}
-  .brand .txt b{
+  .brand .txt b{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:.95rem;letter-spacing:.01em}
+  .brand .txt span{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  main{
+    position:relative;z-index:2;flex:1;
+    width:min(1100px,100%);margin:0 auto;
+    padding:clamp(2rem,7vh,4.5rem) clamp(1.1rem,4vw,2rem) 3rem;
+    display:flex;flex-direction:column;gap:clamp(1.6rem,4vh,2.6rem);
+  }
+  .hero{text-align:center}
+  .hero .eyebrow{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:.9rem;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:400;
+    font-size:clamp(2rem,5.2vw,3.2rem);line-height:1.08;letter-spacing:-.01em;
+  }
+  .hero p{
+    margin:.9rem auto 0;max-width:46ch;
+    color:var(--cream-dim);font-size:clamp(.92rem,2.2vw,1.02rem);
+    line-height:1.55;font-weight:300;
+  }
+
+  .cards{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(1rem,3vw,1.8rem);
+    width:100%;max-width:760px;margin:0 auto;
+  }
+  a.card{
+    position:relative;display:flex;flex-direction:column;
+    background:rgba(22,29,21,.72);
+    border:1px solid rgba(200,169,109,.28);
+    border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  a.card:hover,a.card:focus-visible{
+    transform:translateY(-4px);
+    border-color:rgba(200,169,109,.65);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.8);
+    outline:none;
+  }
+  .card .cover{
+    height:clamp(200px,34vh,320px);overflow:hidden;background:#0c110c;
+  }
+  .card .cover img{width:100%;height:100%;object-fit:contain;display:block}
+  .card .meta{
+    padding:1rem 1.15rem 1.15rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .card .meta b{
     display:block;font-family:'Fraunces',serif;font-weight:600;
-    font-size:1.05rem;letter-spacing:.01em;white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis;
+    font-size:clamp(1.05rem,2.4vw,1.25rem);letter-spacing:.01em;
   }
-  .brand .txt span{
-    display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--muted);margin-top:2px;
+  .card .meta span{display:block;font-size:.78rem;color:var(--muted);margin-top:.2rem}
+  .card .arrow{
+    flex:none;width:36px;height:36px;border-radius:50%;
+    border:1px solid rgba(200,169,109,.45);
+    display:grid;place-items:center;color:var(--gold);
+    transition:background .2s ease;
+  }
+  a.card:hover .arrow{background:rgba(200,169,109,.14)}
+
+  footer{
+    position:relative;z-index:2;
+    text-align:center;padding:1.6rem 1rem 2.2rem;
+    font-size:.78rem;color:var(--muted);letter-spacing:.04em;
   }
 
-  .tools{display:flex;align-items:center;gap:.5rem}
-  .btn{
-    display:inline-flex;align-items:center;gap:.55rem;
-    border:1px solid rgba(246,241,228,.16);
-    background:rgba(246,241,228,.04);
-    color:var(--cream);border-radius:999px;
-    padding:.55rem 1rem;font-size:.82rem;font-weight:500;letter-spacing:.04em;
-    cursor:pointer;transition:.22s;text-decoration:none;white-space:nowrap;
-  }
-  .btn:hover{background:rgba(246,241,228,.1);border-color:rgba(200,169,109,.45)}
-  .btn.icon{padding:.55rem .7rem}
-  .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .btn.gold{background:var(--gold);color:#20180c;border-color:var(--gold);font-weight:600}
-  .btn.gold:hover{background:#d9ba7d}
-
-  /* ---------- BOOK ---------- */
-  .bookwrap{
-    position:relative;flex:1;display:flex;align-items:center;justify-content:center;
-    padding:clamp(.8rem,2.2vw,2rem) clamp(.6rem,3vw,2.5rem);
-    min-height:0;z-index:10;
-  }
-  #book{
-    position:relative;
-    box-shadow:0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.4);
-    background:#1a1a17;
-  }
-  .page{
-    background:var(--cream);
-    overflow:hidden;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .page img{
-    width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;
-  }
-  .page.hard{background:#1f2a1c}
-  /* sombras del lomo */
-  #book::before{
-    content:"";position:absolute;top:0;bottom:0;left:50%;width:40px;transform:translateX(-50%);
-    background:linear-gradient(90deg,transparent,rgba(0,0,0,.20),rgba(0,0,0,.35),rgba(0,0,0,.20),transparent);
-    pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;
-  }
-  body.spread #book::before{opacity:1}
-
-  /* ---------- BOTTOM CONTROLS ---------- */
-  .controls{
-    position:relative;z-index:20;
-    display:flex;align-items:center;justify-content:center;gap:1.1rem;
-    padding:.9rem 1rem calc(.9rem + env(safe-area-inset-bottom));
-  }
-  .nav{
-    width:46px;height:46px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;
-    border:1px solid rgba(246,241,228,.22);
-    background:rgba(246,241,228,.05);color:var(--cream);
-    transition:.22s;
-  }
-  .nav:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-  .nav:disabled{opacity:.25;cursor:default}
-  .nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .counter{
-    font-family:'Fraunces',serif;font-size:.95rem;letter-spacing:.14em;
-    color:var(--cream-dim);min-width:86px;text-align:center;
-  }
-  .counter small{color:var(--muted);font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.18em}
-  .hint{
-    position:absolute;right:clamp(.9rem,3vw,2rem);bottom:1.5rem;
-    font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(140,154,136,.7);
-    display:flex;align-items:center;gap:.5rem;
-  }
-  .hint kbd{
-    font-family:'Inter',sans-serif;font-size:.66rem;border:1px solid rgba(140,154,136,.4);
-    border-radius:5px;padding:.1rem .35rem;color:var(--cream-dim);
-  }
-
-  /* ---------- OVERLAY / DRAWER ---------- */
-  .scrim{
-    position:fixed;inset:0;background:rgba(8,11,7,.6);backdrop-filter:blur(3px);
-    opacity:0;pointer-events:none;transition:.3s;z-index:40;
-  }
-  .scrim.on{opacity:1;pointer-events:auto}
-
-  .drawer{
-    position:fixed;top:0;left:0;bottom:0;width:min(420px,88vw);
-    background:linear-gradient(180deg,#faf6ea,#f2ecdb);
-    color:var(--ink);
-    z-index:50;transform:translateX(-102%);
-    transition:transform .42s cubic-bezier(.22,.8,.28,1);
-    display:flex;flex-direction:column;
-    box-shadow:30px 0 80px -20px rgba(0,0,0,.8);
-  }
-  .drawer.open{transform:translateX(0)}
-  .drawer header{
-    padding:1.4rem 1.5rem 1rem;border-bottom:1px solid rgba(29,36,28,.12);
-    display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
-  }
-  .drawer header h2{
-    font-family:'Fraunces',serif;font-weight:600;font-size:1.35rem;line-height:1.15;
-  }
-  .drawer header p{
-    font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#7c8578;margin-bottom:.35rem;
-  }
-  .close{
-    border:none;background:rgba(29,36,28,.07);width:34px;height:34px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none;
-  }
-  .close:hover{background:rgba(29,36,28,.14)}
-  .close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
-
-  .drawer .scroll{overflow-y:auto;padding:1.1rem 1.5rem 2rem;flex:1}
-  .drawer h3{
-    font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#8a8f84;
-    margin:1.2rem 0 .7rem;font-weight:600;
-  }
-  .drawer h3:first-child{margin-top:.2rem}
-
-  .idx{list-style:none;display:flex;flex-direction:column}
-  .idx li{border-bottom:1px solid rgba(29,36,28,.08)}
-  .idx button{
-    width:100%;display:flex;align-items:center;gap:.9rem;
-    background:none;border:none;padding:.62rem .1rem;cursor:pointer;text-align:left;
-    color:var(--ink);font-family:inherit;font-size:.95rem;transition:.2s;
-  }
-  .idx button:hover .t{color:#8a5a2b;transform:translateX(3px)}
-  .idx .n{
-    font-family:'Fraunces',serif;font-size:.82rem;color:#b09055;width:1.5rem;flex:none;
-  }
-  .idx .t{flex:1;transition:.2s}
-  .idx .p{font-size:.72rem;color:#9aa093;letter-spacing:.08em}
-
-  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-  .thumb{
-    border:none;padding:0;background:none;cursor:pointer;position:relative;
-    border-radius:6px;overflow:hidden;box-shadow:0 4px 14px -6px rgba(0,0,0,.5);
-    transition:transform .2s, box-shadow .2s;aspect-ratio:1700/2200;
-  }
-  .thumb:hover{transform:translateY(-3px);box-shadow:0 10px 22px -8px rgba(0,0,0,.6)}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .thumb span{
-    position:absolute;bottom:4px;right:5px;background:rgba(20,26,18,.8);color:#f0ebdd;
-    font-size:.6rem;padding:.05rem .35rem;border-radius:4px;letter-spacing:.06em;
-  }
-  .thumb.cur{outline:2px solid var(--gold);outline-offset:2px}
-
-  /* ---------- LOADER ---------- */
-  .loader{
-    position:fixed;inset:0;z-index:80;background:#101510;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;
-    transition:opacity .5s;
-  }
-  .loader.hide{opacity:0;pointer-events:none}
-  .loader .ring{
-    width:46px;height:46px;border-radius:50%;
-    border:2px solid rgba(200,169,109,.2);border-top-color:var(--gold);
-    animation:spin 1s linear infinite;
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .loader p{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-
-  @media (max-width:760px){
-    .brand .txt span{display:none}
-    .btn span.lbl{display:none}
-    .btn{padding:.55rem .7rem}
-    .hint{display:none}
-    .controls{gap:.8rem}
+  @media (max-width:640px){
+    .cards{grid-template-columns:1fr;max-width:360px;margin:0 auto;width:100%}
   }
 </style>
 </head>
 <body>
-<div class="stage">
+<header>
+  <div class="brand">
+    <div class="mono">CV</div>
+    <div class="txt">
+      <b>Casa Verano · Lomas de Cocoyoc</b>
+      <span>Manuales de usuario</span>
+    </div>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="mono">CL</div>
-      <div class="txt">
-        <b>Casa del Lago · Lomas de Cocoyoc</b>
-        <span>Manual de usuario</span>
+<main>
+  <div class="hero">
+    <p class="eyebrow">Bienvenido</p>
+    <h1>¿En qué casa te hospedas?</h1>
+    <p>Elige tu casa para abrir su manual de bienvenida con todo lo que necesitas para disfrutar tu estancia.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="cascada/">
+      <div class="cover"><img src="cascada/pages/p01.webp" alt="Portada del manual de Casa Cascada" loading="lazy"></div>
+      <div class="meta">
+        <div>
+          <b>Casa Cascada</b>
+          <span>Manual de usuario</span>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
       </div>
-    </div>
-    <div class="tools">
-      <button class="btn" id="openIdx">
-        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <span class="lbl">Índice</span>
-      </button>
-      <button class="btn icon" id="fsBtn" title="Pantalla completa">
-        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-      </button>
-    </div>
-  </header>
+    </a>
 
-  <div class="bookwrap">
-    <div id="book">
-      <div class="page hard"><img src="pages/p01.webp" alt="Portada"></div>
-      <div class="page"><img src="pages/p02.webp" alt="Bienvenido"></div>
-      <div class="page"><img src="pages/p03.webp" alt="Tu anfitrión"></div>
-      <div class="page"><img src="pages/p04.webp" alt="Sobre nosotros"></div>
-      <div class="page"><img src="pages/p05.webp" alt="Tabla de contenido"></div>
-      <div class="page"><img src="pages/p06.webp" alt="Wi-Fi"></div>
-      <div class="page"><img src="pages/p07.webp" alt="Detalles de check-in"></div>
-      <div class="page"><img src="pages/p08.webp" alt="Detalles de salida"></div>
-      <div class="page"><img src="pages/p09.webp" alt="Reglas de casa"></div>
-      <div class="page"><img src="pages/p10.webp" alt="Electrónica"></div>
-      <div class="page"><img src="pages/p11.webp" alt="Guía de inicio"></div>
-      <div class="page"><img src="pages/p12.webp" alt="Recomendaciones"></div>
-      <div class="page"><img src="pages/p13.webp" alt="Mascotas"></div>
-      <div class="page"><img src="pages/p14.webp" alt="Visitantes nuevos"></div>
-      <div class="page"><img src="pages/p15.webp" alt="Emergencia"></div>
-      <div class="page hard"><img src="pages/p16.webp" alt="Gracias"></div>
-    </div>
+    <a class="card" href="lago/">
+      <div class="cover"><img src="lago/pages/p01.webp" alt="Portada del manual de Casa del Lago" loading="lazy"></div>
+      <div class="meta">
+        <div>
+          <b>Casa del Lago</b>
+          <span>Manual de usuario</span>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </a>
   </div>
+</main>
 
-  <div class="controls">
-    <button class="nav" id="prev" title="Página anterior">
-      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <div class="counter" id="counter">01 <small>/ 16</small></div>
-    <button class="nav" id="next" title="Página siguiente">
-      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-  </div>
-
-  <div class="hint"><kbd>←</kbd><kbd>→</kbd> o arrastra la página</div>
-</div>
-
-<div class="scrim" id="scrim"></div>
-
-<aside class="drawer" id="drawer">
-  <header>
-    <div>
-      <p>Contenido</p>
-      <h2>Índice del manual</h2>
-    </div>
-    <button class="close" id="closeIdx" aria-label="Cerrar">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </header>
-  <div class="scroll">
-    <h3>Secciones</h3>
-    <ul class="idx" id="idxList"></ul>
-    <h3>Miniaturas</h3>
-    <div class="thumbs" id="thumbs"></div>
-  </div>
-</aside>
-
-<div class="loader" id="loader">
-  <div class="ring"></div>
-  <p>Abriendo el manual</p>
-</div>
-
-<script src="js/page-flip.js"></script>
-<script>
-(function(){
-  var pages = document.querySelectorAll('#book .page');
-  var total = pages.length;
-
-  var sections = [
-    {n:'00', t:'Portada', p:0},
-    {n:'—',  t:'Bienvenido', p:1},
-    {n:'—',  t:'Conoce a tu anfitrión', p:2},
-    {n:'—',  t:'Sobre nosotros', p:3},
-    {n:'01', t:'Información Wi-Fi', p:5},
-    {n:'02', t:'Detalles de check-in', p:6},
-    {n:'03', t:'Detalles de salida', p:7},
-    {n:'04', t:'Reglas de casa', p:8},
-    {n:'05', t:'Electrónica', p:9},
-    {n:'06', t:'Guía de inicio', p:10},
-    {n:'07', t:'Recomendaciones locales', p:11},
-    {n:'08', t:'Mascotas', p:12},
-    {n:'10%',t:'Visitantes nuevos', p:13},
-    {n:'SOS',t:'Emergencia', p:14},
-    {n:'—',  t:'Gracias por quedarse', p:15}
-  ];
-
-  var idxList = document.getElementById('idxList');
-  sections.forEach(function(s){
-    var li = document.createElement('li');
-    var b = document.createElement('button');
-    b.innerHTML = '<span class="n">'+s.n+'</span><span class="t">'+s.t+'</span><span class="p">p. '+(s.p+1)+'</span>';
-    b.addEventListener('click', function(){ goTo(s.p); });
-    li.appendChild(b); idxList.appendChild(li);
-  });
-
-  var thumbs = document.getElementById('thumbs');
-  for (var i=0;i<total;i++){
-    (function(i){
-      var b = document.createElement('button');
-      b.className='thumb'; b.dataset.i=i;
-      b.innerHTML = '<img loading="lazy" src="pages/p'+(i+1<10?'0':'')+(i+1)+'.webp" alt="Página '+(i+1)+'"><span>'+(i+1)+'</span>';
-      b.addEventListener('click', function(){ goTo(i); });
-      thumbs.appendChild(b);
-    })(i);
-  }
-
-  var isMobile = window.innerWidth < 820;
-  var flip;
-  var RATIO = 780 / 1010;   // ancho/alto de una página
-
-  // tamaño exacto de una página segun el espacio real disponible
-  function pageSize(mobile){
-    var wrap = document.querySelector('.bookwrap');
-    var cs = getComputedStyle(wrap);
-    var cw = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var ch = wrap.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    var ph = mobile ? Math.min(ch, cw / RATIO) : Math.min(ch, (cw / 2) * RATIO);
-    return { w: Math.floor(ph * RATIO), h: Math.floor(ph) };
-  }
-
-  function build(mobile){
-    if (flip) { try{ flip.destroy(); }catch(e){} }
-    var s = pageSize(mobile);
-    flip = new St.PageFlip(document.getElementById('book'), {
-      width: s.w,
-      height: s.h,
-      size: 'fixed',
-      drawShadow: true,
-      flippingTime: 900,
-      usePortrait: mobile,
-      showCover: false,
-      maxShadowOpacity: 0.55,
-      mobileScrollSupport: false,
-      swipeDistance: 25,
-      showPageCorners: true,
-      useMouseEvents: true
-    });
-    flip.loadFromHTML(document.querySelectorAll('#book .page'));
-    flip.on('flip', function(e){ update(e.data); });
-    flip.on('changeOrientation', function(e){
-      document.body.classList.toggle('spread', e.data === 'landscape');
-      document.getElementById('book').classList.toggle('two', e.data === 'landscape');
-    });
-    document.body.classList.toggle('spread', !mobile);
-  }
-  build(isMobile);
-
-  function update(i){
-    document.getElementById('counter').innerHTML =
-      String(Math.min(i+1,total)).padStart(2,'0') + ' <small>/ '+total+'</small>';
-    document.getElementById('prev').disabled = (i<=0);
-    document.getElementById('next').disabled = (i>=total-1);
-    var ts = thumbs.querySelectorAll('.thumb');
-    for (var k=0;k<ts.length;k++) ts[k].classList.remove('cur');
-    if (ts[i]) ts[i].classList.add('cur');
-  }
-  update(0);
-
-  function goTo(p){
-    closeDrawer();
-    if (flip) flip.flip(Math.max(0, Math.min(p,total-1)));
-  }
-
-  document.getElementById('prev').addEventListener('click', function(){ flip.flipPrev(); });
-  document.getElementById('next').addEventListener('click', function(){ flip.flipNext(); });
-
-  var drawer = document.getElementById('drawer');
-  var scrim  = document.getElementById('scrim');
-  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('on'); document.body.classList.add('nav-open'); }
-  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('on'); document.body.classList.remove('nav-open'); }
-  document.getElementById('openIdx').addEventListener('click', openDrawer);
-  document.getElementById('closeIdx').addEventListener('click', closeDrawer);
-  scrim.addEventListener('click', closeDrawer);
-
-  document.getElementById('fsBtn').addEventListener('click', function(){
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
-    else document.exitFullscreen();
-  });
-
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') closeDrawer();
-    if (e.key === 'ArrowLeft') flip.flipPrev();
-    if (e.key === 'ArrowRight') flip.flipNext();
-    if (e.key === 'i' || e.key === 'I') openDrawer();
-  });
-
-  var rTimer;
-  window.addEventListener('resize', function(){
-    clearTimeout(rTimer);
-    rTimer = setTimeout(function(){
-      var nowMobile = window.innerWidth < 820;
-      var cur = flip ? flip.getCurrentPageIndex() : 0;
-      isMobile = nowMobile;
-      build(isMobile);
-      setTimeout(function(){ if (cur) flip.flip(cur); }, 250);
-    }, 220);
-  });
-
-  // ocultar el loader cuando la portada esté lista
-  var cover = new Image();
-  cover.onload = function(){ document.getElementById('loader').classList.add('hide'); };
-  cover.onerror = function(){ document.getElementById('loader').classList.add('hide'); };
-  cover.src = 'pages/p01.webp';
-  setTimeout(function(){ document.getElementById('loader').classList.add('hide'); }, 4000);
-})();
-</script>
+<footer>Casa Verano · Lomas de Cocoyoc, Morelos</footer>
 </body>
 </html>
